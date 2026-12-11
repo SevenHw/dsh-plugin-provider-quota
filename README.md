@@ -91,11 +91,13 @@ profile 的 `cordis.patch.yml`（本机是 `C:\Users\lihao\.dsh\profiles\desktop
 
 ## 发布到 GitHub
 
-仓库已在本地初始化好（`main` 分支、首次提交、`.gitignore` 忽略 `node_modules/` 与 `*.tgz`、`.gitattributes` 统一 LF、`LICENSE` 为 MIT），远端已配好：
+仓库已在本地初始化好（`main` 分支、首次提交、`.gitignore` 忽略 `node_modules/` 与 `*.tgz`、`.gitattributes` 统一 LF、`LICENSE` 为 MIT），远端已配好并推到 `main`：
 
 ```
-origin  git@github.com:SevenHw/dsh-plugin-provider-quota.git   (SSH)
+origin  ssh://git@ssh.github.com:443/SevenHw/dsh-plugin-provider-quota.git   (SSH，走 443)
 ```
+
+> 为什么不是 `git@github.com:...`：这台机器到 GitHub 的 22 端口不通，443 备用端口可用，见下面第 1 条。想换回标准地址照第 2 条配一下 `~/.ssh/config` 再 `git remote set-url` 即可。
 
 推上去：
 
