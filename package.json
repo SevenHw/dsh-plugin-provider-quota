@@ -1,0 +1,39 @@
+{
+  "name": "dsh-plugin-provider-quota",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shows remaining balance and usage for every LLM provider whose API key is configured in DSH",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "scripts": {
+    "test": "node tests/verify-providers.mjs && node tests/verify-client.mjs && node tests/verify-host.mjs",
+    "check": "node --check index.js && node --check lib/providers.mjs && node --check client.js && node --check tests/verify-providers.mjs && node --check tests/verify-client.mjs && node --check tests/verify-host.mjs"
+  },
+  "license": "MIT"
+}

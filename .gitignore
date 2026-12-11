@@ -1,0 +1,24 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 打包产物
+*.tgz
+*.tar.gz
+
+# 运行期杂物
+npm-debug.log*
+pnpm-debug.log*
+.npmrc.local
+
+# 编辑器 / 系统
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 环境变量与本机密钥 —— 这个插件永远不该有 .env，但防一手
+.env
+.env.*

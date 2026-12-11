@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # 这个插件没有任何运行时依赖，所以不用 npm ci，也不用缓存 lockfile
+      - name: 语法检查
+        run: npm run check
+
+      - name: 测试（167 项断言，不需要网络也不需要 DSH）
+        run: npm test

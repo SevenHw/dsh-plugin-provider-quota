@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Provider balance">
+  <rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0f172a" />
+  <path d="M12 31a12 12 0 0 1 24 0" fill="none" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round" />
+  <path d="M24 31l7.6-10.4" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" />
+  <circle cx="24" cy="31" r="2.6" fill="#f8fafc" />
+  <path d="M13 37h22" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" />
+</svg>

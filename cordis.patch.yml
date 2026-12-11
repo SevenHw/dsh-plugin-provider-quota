@@ -1,0 +1,6 @@
+# DSH provider quota 插件挂载声明。
+# 一行 insert：宿主半边注册只读汇总路由，客户端半边往设置页与侧栏挂两个入口。
+
+- insert:
+    - id: provider-quota
+      name: dsh-plugin-provider-quota

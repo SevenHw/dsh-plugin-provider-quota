@@ -1,0 +1,3 @@
+# 仓库里统一 LF：CI 跑在 Linux，Windows 上工作区也不要变成 CRLF，
+# 否则同一个文件在两台机器上会一直显示"被修改"。
+* text=auto eol=lf

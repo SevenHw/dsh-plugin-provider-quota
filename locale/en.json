@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Model quota",
+    "description": "Summarizes each provider's remaining quota and today's usage, using the API keys already configured in DSH."
+  }
+}
