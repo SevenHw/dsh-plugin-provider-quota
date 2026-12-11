@@ -35,5 +35,13 @@
     "test": "node tests/verify-providers.mjs && node tests/verify-client.mjs && node tests/verify-host.mjs",
     "check": "node --check index.js && node --check lib/providers.mjs && node --check client.js && node --check tests/verify-providers.mjs && node --check tests/verify-client.mjs && node --check tests/verify-host.mjs"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SevenHw/dsh-plugin-provider-quota.git"
+  },
+  "homepage": "https://github.com/SevenHw/dsh-plugin-provider-quota#readme",
+  "bugs": {
+    "url": "https://github.com/SevenHw/dsh-plugin-provider-quota/issues"
+  }
 }

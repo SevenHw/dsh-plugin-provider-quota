@@ -91,25 +91,45 @@ profile 的 `cordis.patch.yml`（本机是 `C:\Users\lihao\.dsh\profiles\desktop
 
 ## 发布到 GitHub
 
-仓库已经在本地初始化好（`main` 分支、首次提交、`.gitignore` 忽略了 `node_modules/` 与 `*.tgz`、`LICENSE` 是 MIT）。
+仓库已在本地初始化好（`main` 分支、首次提交、`.gitignore` 忽略 `node_modules/` 与 `*.tgz`、`.gitattributes` 统一 LF、`LICENSE` 为 MIT），远端已配好：
 
-推上去三步：
+```
+origin  git@github.com:SevenHw/dsh-plugin-provider-quota.git   (SSH)
+```
+
+推上去：
 
 ```bash
 cd D:\work\my\dsh-plugin-provider-quota
-git remote add origin https://github.com/<你的账号>/dsh-plugin-provider-quota.git
 git push -u origin main
 ```
 
-**建远端仓库时不要勾选「Add a README file / Add .gitignore / Choose a license」** —— 否则远端会先有一次提交，push 会被拒，得先 `git pull --rebase`。
+**如果 `git@github.com` 的 22 端口连不上**（国内网络常见，症状是 `Connection to 20.6.7.17 port 22: Connection timed out`），GitHub 另开了 443 端口，两条路选一条：
 
-推完建议把 `package.json` 里这几行补上（我没有填，因为不知道你的账号名）：
+1. 只改这个仓库的远端，不动全局配置：
 
-```json
-  "repository": { "type": "git", "url": "git+https://github.com/<你的账号>/dsh-plugin-provider-quota.git" },
-  "homepage": "https://github.com/<你的账号>/dsh-plugin-provider-quota#readme",
-  "bugs": { "url": "https://github.com/<你的账号>/dsh-plugin-provider-quota/issues" }
+   ```bash
+   git remote set-url origin ssh://git@ssh.github.com:443/SevenHw/dsh-plugin-provider-quota.git
+   ```
+
+2. 或者让 `github.com` 全局走 443 —— 在 `~/.ssh/config` 里加：
+
+   ```
+   Host github.com
+     HostName ssh.github.com
+     Port 443
+     User git
+   ```
+
+   之后 `git@github.com:...` 这种标准地址照常可用，本机其他仓库也一起受益。
+
+用 SSH 的前提是本机公钥已登记在 GitHub → Settings → SSH keys（本机是 `~/.ssh/id_rsa.pub`）。想改用 HTTPS 走 token 的话：
+
+```bash
+git remote set-url origin https://github.com/SevenHw/dsh-plugin-provider-quota.git
 ```
+
+**建远端仓库时不要勾选「Add a README file / Add .gitignore / Choose a license」** —— 否则远端会先有一次提交，push 会被拒，得先 `git pull --rebase`。
 
 `.github/workflows/ci.yml` 已经配好了：push 到 `main` 和提 PR 时用 Node 22 跑 `npm run check` + `npm test`（167 项断言，不需要网络，也不需要装 DSH）。
 
